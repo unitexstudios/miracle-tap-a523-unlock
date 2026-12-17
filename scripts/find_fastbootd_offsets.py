@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-fastbootd(ELF) 안에서 잠금 상태를 읽는 코드 근처를 찾아 주는 보조 도구.
+fastbootd(ELF) 안에서 잠금 상태를 읽는 코드 근처를 찾아 주는 보조 도구입니다.
 
 vendor_boot 램디스크의 system/bin/fastbootd 를 뽑아(압축해제한 cpio에서 추출)
 이 스크립트에 넘기면, 'ro.boot.verifiedbootstate' 같은 문자열을 참조하는
-명령 위치(xref)를 출력한다. 그 주변에서 GetDeviceLocked 가 true/false 를
+명령 위치(xref)를 출력합니다. 그 주변에서 GetDeviceLocked 가 true/false 를
 돌려주는 지점을 사람이 디스어셈블로 확인한 뒤, 해당 8바이트를
-`mov w0,#0; ret`(52 00 80 D2 ... 실제로는 00 00 80 52  C0 03 5F D6)로 패치한다.
+`mov w0,#0; ret`(52 00 80 D2 ... 실제로는 00 00 80 52  C0 03 5F D6)로 패치합니다.
 
-※ 구체적 오프셋은 펌웨어 빌드마다 다르다. 이 저장소 README에 적힌 0xa4d1c 는
-   '이' 기기의 '이' 빌드 값일 뿐이니, 반드시 본인 바이너리에서 직접 확인하라.
+※ 구체적인 오프셋은 펌웨어 빌드마다 다릅니다. 이 저장소 README에 적힌 0xa4d1c 는
+   제 기기의 특정 빌드 값이므로, 반드시 본인 바이너리에서 직접 확인해 주세요.
 
-쓰임:
+사용법:
     pip install pyelftools capstone
     python find_fastbootd_offsets.py <fastbootd ELF 파일>
 """
@@ -23,7 +23,7 @@ try:
     from capstone.arm64 import (ARM64_INS_ADRP, ARM64_INS_ADD, ARM64_INS_LDR,
                                 ARM64_OP_REG, ARM64_OP_IMM, ARM64_OP_MEM)
 except ImportError:
-    sys.exit("필요 모듈:  pip install pyelftools capstone")
+    sys.exit("필요한 모듈이 없습니다:  pip install pyelftools capstone")
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
