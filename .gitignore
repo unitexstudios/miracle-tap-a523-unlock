@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
-# 기기 고유/대용량 바이너리는 커밋 금지
+# Never commit device-specific or large binaries / 기기 고유·대용량 바이너리는 커밋 금지
 *.img
 *.bin
 *.xz
