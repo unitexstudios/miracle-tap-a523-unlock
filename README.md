@@ -1,5 +1,15 @@
 # 미라클탭 V10 (Allwinner A523) 부트로더 언락 · GSI · 루트
 
+> **English summary** — How to boot an unsigned GSI and root a Miracle Tab V10
+> (`miracle_tap_10`, Allwinner **A523**, `sun55iw3p1`) from a Windows PC using only **FEL**.
+> On this device every `fastboot oem unlock` variant returns OKAY but does nothing, so the guide
+> unlocks via **secure storage** (sector 12288) and patches **vendor_boot** in three places
+> (fastbootd lock check, AVB flags in the first-stage fstab, the `product` line) while keeping the
+> **stock vbmeta** — disabling AVB on this locked bootloader gives a RED "device corrupt" screen.
+> Tested with the TrebleDroid Android 13 vanilla GSI and Magisk. Offsets and sector numbers are from
+> one firmware build; re-derive them on your own device with the scripts in [`scripts/`](scripts/).
+> The rest of this document is in Korean.
+
 미라클탭 V10 (모델 `miracle_tap_10`, Allwinner **A523**, `sun55iw3p1`) 에
 **순정 안드로이드 GSI** 를 올리고 **Magisk 루트**까지 적용하는 과정을 정리한 문서입니다.
 전 과정을 **Windows PC + FEL** 만으로 진행했으며, 커스텀 리커버리나 공식 언락 툴은 사용하지 않았습니다.
@@ -48,8 +58,8 @@
 | BROM **FEL** | `1F3A:EFE8` | 완전 종료 후 **볼륨(−)** 을 누른 채 USB 연결 (화면이 꺼진 상태) | Zadig → WinUSB |
 | U-Boot **fastboot** | `1F3A:1010` | FEL에서 전환 / BCB | WinUSB + 레지스트리 GUID* |
 
-\* fastboot 장치가 인식되지 않으면, 해당 장치의 레지스트리에 `DeviceInterfaceGUIDs =
-`{F72FE0D4-CBCB-407D-8814-9ED673D0DD6B}` 를 추가한 뒤 `pnputil /restart-device` 를 실행하세요.
+\* fastboot 장치가 인식되지 않으면, 해당 장치의 레지스트리에
+`DeviceInterfaceGUIDs = {F72FE0D4-CBCB-407D-8814-9ED673D0DD6B}` 를 추가한 뒤 `pnputil /restart-device` 를 실행하세요.
 
 ---
 
